@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animación Tipo Studio Gruhl</title>
+    <style>
+        /* Estilos generales */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Sección hero con efecto de superposición */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            opacity: 0; /* Inicialmente invisible para animar */
+            transform: translateY(50px); /* Posición inicial fuera de vista */
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Sección de contenido */
+        .content-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            opacity: 0; /* Invisible inicialmente */
+            transform: translateY(50px); /* Fuera de vista */
+        }
+
+        .card h2 {
+            color: #6e8efb;
+        }
+
+        /* Efectos de hover para interactividad */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sección Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hola, soy [Tu Nombre]</h1>
+            <p>Diseñador y Desarrollador Web</p>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido -->
+    <section class="content-section">
+        <div class="card">
+            <h2>Proyecto Destacado 1</h2>
+            <p>Descripción breve de tu proyecto. Puedes hablar sobre el proceso y los resultados.</p>
+        </div>
+        <div class="card">
+            <h2>Proyecto Destacado 2</h2>
+            <p>Descripción breve de otro proyecto. Menciona las tecnologías utilizadas.</p>
+        </div>
+        <div class="card">
+            <h2>Proyecto Destacado 3</h2>
+            <p>Otro proyecto increíble que muestre tus habilidades.</p>
+        </div>
+    </section>
+
+    <!-- Carga de GSAP y ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Registra el plugin ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animación para la sección hero
+        gsap.to(".hero-content h1", {
+            opacity: 1,
+            y: 0,
+            duration: 1.5,
+            ease: "power4.out"
+        });
+
+        gsap.to(".hero-content p", {
+            opacity: 1,
+            y: 0,
+            duration: 1.5,
+            delay: 0.5,
+            ease: "power4.out"
+        });
+
+        // Animación para las tarjetas al hacer scroll
+        gsap.utils.toArray(".card").forEach(card => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%", // Cuando la parte superior de la tarjeta esté al 85% del viewport
+                    end: "bottom 60%", 
+                    toggleActions: "play none none none", 
+                    markers: false // Cambia a true para ver los puntos de trigger (útil para debugging)
+                }
+            });
+        });
+
+        // Efecto de parallax suave en el hero (opcional)
+        gsap.to(".hero", {
+            backgroundPosition: "50% 100%", 
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    </script>
+</body>
+</html>
